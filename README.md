@@ -1,2 +1,16 @@
-# grokfree
-Local-first AI agent setup (Grok Build + Ollama on Apple Silicon). No cloud model credits. Farm CCTV &amp; mushroom process mastery path for Vipul Anand / Anand Agro Farms. Step-by-step HTML guide.
+# GrokFree
+
+Local-first AI agent setup for Vipul Anand / Anand Agro Farms.
+
+- No cloud model credits for inference
+- Grok Build harness + Ollama on Apple Silicon
+- Gated internet for research only
+- Farm CCTV & mushroom production process knowledge path (RAG-first)
+
+**Live guide:** [anandvip.github.io/grokfree](https://anandvip.github.io/grokfree/)
+
+**Repo:** [github.com/anandvip/grokfree](https://github.com/anandvip/grokfree)
+
+Step-by-step document in `index.html`.
+
+Working branch: `vipul`

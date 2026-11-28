@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrokFree — Local AI Agent Setup for Farm Mastery | Vipul Anand</title>
+<style>
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --text: #e7e9ea;
+  --muted: #8b98a5;
+  --accent: #1d9bf0;
+  --warn: #f4212e;
+  --ok: #00ba7c;
+  --border: #2f3336;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+h1 { font-size: 2.2rem; margin-bottom: 0.3rem; }
+h2 { border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-top: 2.5rem; color: var(--accent); }
+h3 { margin-top: 1.8rem; }
+.cost-box, .warn-box, .ok-box {
+  background: var(--surface);
+  border-left: 4px solid;
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  border-radius: 0 8px 8px 0;
+}
+.cost-box { border-color: var(--accent); }
+.warn-box { border-color: var(--warn); }
+.ok-box { border-color: var(--ok); }
+code, pre {
+  background: #0d1117;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+}
+pre { padding: 1rem; overflow-x: auto; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid var(--border); padding: 0.6rem; text-align: left; }
+th { background: var(--surface); }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<h1>GrokFree</h1>
+<p><strong>Local-first AI agent on your own hardware. No cloud model credits. Farm-process mastery path.</strong></p>
+<p>For Vipul Anand · Anand Agro Farms · Pehowa / Kurukshetra mushroom &amp; horticulture operations</p>
+<p>Document created: 28 November 2026</p>
+
+<div class="cost-box">
+<h2 style="border:none; margin-top:0; color:var(--accent);">Costs &amp; Responsibility Stack — Read This First</h2>
+<p><strong>You are not escaping cost. You are shifting it.</strong></p>
+<ul>
+<li><strong>Hardware (one-time)</strong>: Dedicated Apple Silicon laptop as local server. Realistic useful machine: MacBook Pro with 32 GB unified memory or more + 1 TB SSD. Example: M-series (M4/M5/M6 class) 32–48 GB. Cheaper path: used M2/M3 Pro 32 GB. Expect ₹1.5–3.5 lakh+ depending on new/used and config. 16 GB is possible for light models only; agents and long context will feel limited.</li>
+<li><strong>Electricity</strong>: Continuous or frequent local inference draws more power than a normal laptop. Budget ongoing electricity cost.</li>
+<li><strong>Internet</strong>: Still needed, but gated. You pay for connectivity. Use it only for research, model downloads, and occasional updates — never for model inference once local is running.</li>
+<li><strong>Time &amp; maintenance</strong>: Model updates, Ollama/Grok Build upgrades, data hygiene, backup of farm datasets, security patching. This is your responsibility stack.</li>
+<li><strong>Storage</strong>: Models + embeddings + CCTV-derived datasets + logs grow. 1 TB SSD is a practical starting point; plan external or NAS later.</li>
+<li><strong>No monthly xAI credits for inference</strong> once fully local. Your SuperGrok / X Subscription credits are no longer required for the coding-agent loop. You may still keep a light subscription for other Grok features if desired.</li>
+</ul>
+<p><strong>Will it cut the subscription?</strong> Yes for the inference/credit-buying part of Grok Build usage. The local model runs on your machine.</p>
+</div>
+
+<div class="warn-box">
+<h3>Consequences of Being Careless</h3>
+<ul>
+<li>Leaving the machine on the open internet without firewall/VPN → exposure of farm data, CCTV-derived insights, and any credentials.</li>
+<li>No backups → loss of trained knowledge base or custom agents.</li>
+<li>Mixing farm production data with personal/financial data without isolation → privacy and operational risk.</li>
+<li>Over-promising “mastery” without structured data pipelines → the system stays generic instead of farm-specific.</li>
+<li>Physical access in an office: anyone with the laptop can run queries or extract data unless you lock it down (FileVault, strong password, limited accounts).</li>
+</ul>
+<p><strong>Threats invited by setting it up in your office</strong>: Physical theft or unauthorized access to the machine; residual network exposure if “gated” is not actually enforced; data leakage if you ever re-enable cloud model routing by mistake. Proper local-only configuration + disk encryption + network segmentation minimizes this. It does not eliminate physical-world risk.</p>
+</div>
+
+<div class="ok-box">
+<h3>What You Gain</h3>
+<ul>
+<li>Inference stays on your hardware. No token bills for agent runs.</li>
+<li>Farm CCTV and process data can stay on-premises (with careful design).</li>
+<li>You control updates, models, and the knowledge base.</li>
+<li>Can build and iterate internal tools for mushroom production, monitoring, and farm operations without cloud dependency for the core loop.</li>
+</ul>
+</div>
+
+<h2>1. Hardware Choice</h2>
+<p><strong>Recommended dedicated machine</strong> (used as local server):</p>
+<table>
+<tr><th>Option</th><th>Unified Memory</th><th>SSD</th><th>Suitability for local agents</th><th>Notes</th></tr>
+<tr><td>MacBook Pro M-series (M4/M5/M6 class) 32–48 GB</td><td>32–48 GB</td><td>1 TB</td><td>Strong</td><td>Best practical balance. Can run 27–35B class models (quantized) for coding agents.</td></tr>
+<tr><td>Used M2/M3 Pro 32 GB</td><td>32 GB</td><td>512 GB–1 TB</td><td>Good</td><td>Cheaper entry. Still useful for Qwen/Gemma class coding models.</td></tr>
+<tr><td>16 GB M-series</td><td>16 GB</td><td>Any</td><td>Limited</td><td>Only smaller models (7–14B). Agents will be slower and context-constrained.</td></tr>
+</table>
+<p>Apple Silicon is preferred because of unified memory + excellent Metal support in Ollama / MLX. No discrete GPU required.</p>
+<p>The machine should be dedicated or at least not your primary daily driver if you want it available as a server.</p>
+
+<h2>2. Core Software Stack (All Local)</h2>
+<ol>
+<li><strong>Ollama</strong> — local model server (OpenAI-compatible endpoint at <code>http://127.0.0.1:11434/v1</code>).</li>
+<li><strong>Grok Build CLI</strong> — the agent harness (TUI, subagents, tools, plan mode). Point it at the local Ollama endpoint. No xAI login required once configured for local.</li>
+<li><strong>Local models</strong> — start with strong open coding models (Qwen3-Coder, Gemma, DeepSeek-Coder variants, or current best-fit for your RAM). Pull once; run forever offline.</li>
+<li><strong>Optional</strong>: LM Studio as GUI alternative; Open WebUI for a browser interface; a simple RAG stack (embeddings + vector store) for farm documents and CCTV-derived notes.</li>
+</ol>
+<p>No external webserver for model inference. Internet is used only for initial downloads and gated research.</p>
+
+<h2>3. Step-by-Step Setup</h2>
+
+<h3>Step 1 — Prepare the Mac</h3>
+<ul>
+<li>Fresh user account or clean install preferred for the server role.</li>
+<li>Enable FileVault (full-disk encryption).</li>
+<li>Set a strong login password. Enable automatic locking.</li>
+<li>Install Homebrew if not present: <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></li>
+</ul>
+
+<h3>Step 2 — Install Ollama</h3>
+<pre>brew install ollama
+ollama serve   # or let the macOS app manage it</pre>
+<p>Verify: <code>curl http://localhost:11434/api/tags</code></p>
+
+<h3>Step 3 — Pull a starting model (example)</h3>
+<pre>ollama pull qwen2.5-coder:14b
+# or larger if RAM allows, e.g. qwen3-coder or current best for your memory</pre>
+<p>Adjust to models that fit comfortably with headroom for context and macOS.</p>
+
+<h3>Step 4 — Install Grok Build CLI</h3>
+<pre>curl -fsSL https://x.ai/cli/install.sh | bash
+grok --version</pre>
+<p>You can skip the xAI browser login once you force local models.</p>
+
+<h3>Step 5 — Point Grok Build at local Ollama</h3>
+<p>Edit <code>~/.grok/config.toml</code>:</p>
+<pre>[models]
+default = "local-coder"
+
+[model.local-coder]
+model = "qwen2.5-coder:14b"
+base_url = "http://127.0.0.1:11434/v1"
+name = "Local Qwen Coder"
+api_backend = "chat_completions"
+context_window = 32768</pre>
+<p>Restart Grok. Confirm with <code>grok inspect</code> and <code>grok models</code>.</p>
+<p>Test: <code>grok -p "Summarize this project without writing files" -m local-coder</code></p>
+
+<h3>Step 6 — Gate internet (operational discipline)</h3>
+<ul>
+<li>Model inference never leaves the machine once configured.</li>
+<li>Use firewall rules or a local proxy if you want strict control.</li>
+<li>Research queries can still use the internet via the agent’s tools when you explicitly allow them — or disable web tools for pure offline work.</li>
+<li>Never re-point <code>base_url</code> back to api.x.ai unless you intentionally want credits again.</li>
+</ul>
+
+<h2>4. Farm CCTV &amp; Mushroom Process Mastery Path</h2>
+<p>True “train from CCTV to mastery” on a laptop is not full foundation-model fine-tuning. That requires far more compute. Realistic path:</p>
+<ol>
+<li><strong>Collect structured data</strong> from CCTV and production logs: timestamps, growth stages, environmental readings, anomalies, operator notes. Store locally.</li>
+<li><strong>Build a knowledge base</strong> (documents, SOPs, annotated frames/descriptions).</li>
+<li><strong>RAG (Retrieval-Augmented Generation)</strong>: Embed the farm documents and retrieved context into every agent session. The local model becomes expert on <em>your</em> process without weight updates.</li>
+<li><strong>Vision models</strong>: Use local multimodal models (or periodic offline analysis) to describe CCTV frames. Feed those descriptions into the knowledge base.</li>
+<li><strong>Iterative refinement</strong>: Use the agent to write and improve monitoring scripts, alert logic, and process checklists. Feed results back into the knowledge base.</li>
+<li><strong>Optional light adaptation</strong>: LoRA on smaller models is possible but advanced and not required for useful mastery. Start with RAG + good prompts + custom agents/skills in Grok Build.</li>
+</ol>
+<p>Goal: the agent can answer “what should I check on the mushroom beds today given yesterday’s CCTV notes and humidity logs?” from your own data, offline.</p>
+
+<h2>5. Custom Agents &amp; Skills for the Farm</h2>
+<p>Grok Build supports custom agents under <code>.grok/agents/</code> and skills. Create farm-specific ones:</p>
+<ul>
+<li>Mushroom growth-stage checker</li>
+<li>CCTV anomaly summarizer</li>
+<li>Production log analyst</li>
+<li>Tooling for local HTML/JS farm dashboards (aligned with your existing single-file tools style)</li>
+</ul>
+<p>Subagents can parallelize research vs. implementation when internet is allowed; pure local mode keeps everything on-device.</p>
+
+<h2>6. Maintenance</h2>
+<ul>
+<li>Periodically <code>ollama pull</code> updated models.</li>
+<li>Update Grok Build CLI.</li>
+<li>Back up <code>~/.grok/</code>, farm datasets, and vector stores.</li>
+<li>Monitor disk and memory. Restart Ollama if needed.</li>
+<li>Review network rules so local-only stays local-only.</li>
+</ul>
+
+<h2>7. Links</h2>
+<ul>
+<li>This document’s repository: <a href="https://github.com/anandvip/grokfree">github.com/anandvip/grokfree</a></li>
+<li>Published page: <a href="https://anandvip.github.io/grokfree/">anandvip.github.io/grokfree/</a></li>
+<li>Catalogue update in: <a href="https://github.com/anandvip/starter">github.com/anandvip/starter</a></li>
+</ul>
+
+<footer>
+<p>GrokFree — local agent setup for Vipul Anand / Anand Agro Farms.<br>
+Inference on your hardware. Research gated. Farm process data stays under your control.<br>
+Created with the assistance of Grok. Verify all steps on your machine before production use.</p>
+</footer>
+
+</body>
+</html>
