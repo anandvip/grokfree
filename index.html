@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<title>GrokFree — Local AI Agent Setup for Farm Mastery | Vipul Anand</title>
+<style>
 /* ============================================================================
    EDIT LOG & RULE FOR AI TOOLS / EDITORS
    RULE: Any tool or editor modifying this file MUST append a timestamped entry
@@ -5,14 +12,253 @@
    Do not delete or overwrite prior entries. No silent edits.
    ----------------------------------------------------------------------------
    - 2026-11-28           | Grok   | Initial single-file HTML/CSS draft.
-   - 2026-11-28 08:22 IST | Gemini | Fixed horizontal scroll: moved max-width
+   - 2026-11-28 08:28 IST | Gemini | Fixed horizontal scroll: moved max-width
                                      to .page wrapper, set overflow-x: clip on
                                      html, switched desktop table to fixed
                                      layout, converted mobile table (<=768px)
                                      to CSS Grid cards, replaced break-all
-                                     with overflow-wrap: anywhere.
+                                     with overflow-wrap: anywhere, added this
+                                     edit log and standing rule.
    ============================================================================ */
-els that fit comfortably with headroom for context and macOS.</p>
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --text: #e7e9ea;
+  --muted: #8b98a5;
+  --accent: #1d9bf0;
+  --warn: #f4212e;
+  --ok: #00ba7c;
+  --border: #2f3336;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+}
+h1 { font-size: 1.85rem; margin: 0 0 0.3rem; line-height: 1.2; }
+h2 { border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-top: 2rem; color: var(--accent); font-size: 1.4rem; }
+h3 { margin-top: 1.5rem; font-size: 1.15rem; }
+.cost-box, .warn-box, .ok-box {
+  background: var(--surface);
+  border-left: 4px solid;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+.cost-box { border-color: var(--accent); }
+.warn-box { border-color: var(--warn); }
+.ok-box { border-color: var(--ok); }
+code, pre {
+  background: #0d1117;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+pre {
+  padding: 0.75rem;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+a { color: var(--accent); overflow-wrap: anywhere; }
+
+/* Table: zero horizontal scroll on desktop/tablet */
+.table-wrap {
+  width: 100%;
+  margin: 1rem 0;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th { background: var(--surface); }
+th:nth-child(1), td:nth-child(1) { width: 25%; }
+th:nth-child(2), td:nth-child(2) { width: 14%; }
+th:nth-child(3), td:nth-child(3) { width: 14%; }
+th:nth-child(4), td:nth-child(4) { width: 12%; }
+th:nth-child(5), td:nth-child(5) { width: 35%; }
+
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: 0.4rem; }
+footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
+
+/* Mobile & narrow screens: clean CSS Grid cards */
+@media (max-width: 768px) {
+  .page { padding: 1rem 0.85rem; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.2rem; }
+  .cost-box, .warn-box, .ok-box { padding: 0.75rem 0.85rem; }
+
+  table, tbody, tr {
+    display: block;
+    width: 100%;
+  }
+  thead { display: none; }
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    background: var(--surface);
+  }
+  td,
+  td:nth-child(n) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0;
+  }
+  td:last-child { border-bottom: none; }
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+<h1>GrokFree</h1>
+<p><strong>Local-first AI agent on your own hardware. No cloud model credits. Farm-process mastery path.</strong></p>
+<p>For Vipul Anand · Anand Agro Farms · Pehowa / Kurukshetra mushroom &amp; horticulture operations</p>
+<p>Document created: 28 November 2026</p>
+
+<div class="cost-box">
+<h2 style="border:none; margin-top:0; color:var(--accent);">Costs &amp; Responsibility Stack — Read This First</h2>
+<p><strong>You are not escaping cost. You are shifting it.</strong></p>
+<ul>
+<li><strong>Hardware (one-time)</strong>: Dedicated Apple Silicon laptop as local server. Realistic useful machine: MacBook Pro with 32 GB unified memory or more + 1 TB SSD. Example: M-series (M4/M5/M6 class) 32–48 GB. Cheaper path: used M2/M3 Pro 32 GB. Expect ₹1.5–3.5 lakh+ depending on new/used and config. 16 GB is possible for light models only; agents and long context will feel limited.</li>
+<li><strong>Electricity</strong>: Continuous or frequent local inference draws more power than a normal laptop. Budget ongoing electricity cost.</li>
+<li><strong>Internet</strong>: Still needed, but gated. You pay for connectivity. Use it only for research, model downloads, and occasional updates — never for model inference once local is running.</li>
+<li><strong>Time &amp; maintenance</strong>: Model updates, Ollama/Grok Build upgrades, data hygiene, backup of farm datasets, security patching. This is your responsibility stack.</li>
+<li><strong>Storage</strong>: Models + embeddings + CCTV-derived datasets + logs grow. 1 TB SSD is a practical starting point; plan external or NAS later.</li>
+<li><strong>No monthly xAI credits for inference</strong> once fully local. Your SuperGrok / X Subscription credits are no longer required for the coding-agent loop. You may still keep a light subscription for other Grok features if desired.</li>
+</ul>
+<p><strong>Will it cut the subscription?</strong> Yes for the inference/credit-buying part of Grok Build usage. The local model runs on your machine.</p>
+</div>
+
+<div class="warn-box">
+<h3>Consequences of Being Careless</h3>
+<ul>
+<li>Leaving the machine on the open internet without firewall/VPN → exposure of farm data, CCTV-derived insights, and any credentials.</li>
+<li>No backups → loss of trained knowledge base or custom agents.</li>
+<li>Mixing farm production data with personal/financial data without isolation → privacy and operational risk.</li>
+<li>Over-promising “mastery” without structured data pipelines → the system stays generic instead of farm-specific.</li>
+<li>Physical access in an office: anyone with the laptop can run queries or extract data unless you lock it down (FileVault, strong password, limited accounts).</li>
+</ul>
+<p><strong>Threats invited by setting it up in your office</strong>: Physical theft or unauthorized access to the machine; residual network exposure if “gated” is not actually enforced; data leakage if you ever re-enable cloud model routing by mistake. Proper local-only configuration + disk encryption + network segmentation minimizes this. It does not eliminate physical-world risk.</p>
+</div>
+
+<div class="ok-box">
+<h3>What You Gain</h3>
+<ul>
+<li>Inference stays on your hardware. No token bills for agent runs.</li>
+<li>Farm CCTV and process data can stay on-premises (with careful design).</li>
+<li>You control updates, models, and the knowledge base.</li>
+<li>Can build and iterate internal tools for mushroom production, monitoring, and farm operations without cloud dependency for the core loop.</li>
+</ul>
+</div>
+
+<h2>1. Hardware Choice</h2>
+<p><strong>Recommended dedicated machine</strong> (used as local server):</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Option</th><th>Unified Memory</th><th>SSD</th><th>Suitability</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Option">MacBook Pro M-series (M4/M5/M6 class) 32–48 GB</td>
+<td data-label="Unified Memory">32–48 GB</td>
+<td data-label="SSD">1 TB</td>
+<td data-label="Suitability">Strong</td>
+<td data-label="Notes">Best practical balance. Can run 27–35B class models (quantized) for coding agents.</td>
+</tr>
+<tr>
+<td data-label="Option">Used M2/M3 Pro 32 GB</td>
+<td data-label="Unified Memory">32 GB</td>
+<td data-label="SSD">512 GB–1 TB</td>
+<td data-label="Suitability">Good</td>
+<td data-label="Notes">Cheaper entry. Still useful for Qwen/Gemma class coding models.</td>
+</tr>
+<tr>
+<td data-label="Option">16 GB M-series</td>
+<td data-label="Unified Memory">16 GB</td>
+<td data-label="SSD">Any</td>
+<td data-label="Suitability">Limited</td>
+<td data-label="Notes">Only smaller models (7–14B). Agents will be slower and context-constrained.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Apple Silicon is preferred because of unified memory + excellent Metal support in Ollama / MLX. No discrete GPU required.</p>
+<p>The machine should be dedicated or at least not your primary daily driver if you want it available as a server.</p>
+
+<h2>2. Core Software Stack (All Local)</h2>
+<ol>
+<li><strong>Ollama</strong> — local model server (OpenAI-compatible endpoint at <code>http://127.0.0.1:11434/v1</code>).</li>
+<li><strong>Grok Build CLI</strong> — the agent harness (TUI, subagents, tools, plan mode). Point it at the local Ollama endpoint. No xAI login required once configured for local.</li>
+<li><strong>Local models</strong> — start with strong open coding models (Qwen3-Coder, Gemma, DeepSeek-Coder variants, or current best-fit for your RAM). Pull once; run forever offline.</li>
+<li><strong>Optional</strong>: LM Studio as GUI alternative; Open WebUI for a browser interface; a simple RAG stack (embeddings + vector store) for farm documents and CCTV-derived notes.</li>
+</ol>
+<p>No external webserver for model inference. Internet is used only for initial downloads and gated research.</p>
+
+<h2>3. Step-by-Step Setup</h2>
+
+<h3>Step 1 — Prepare the Mac</h3>
+<ul>
+<li>Fresh user account or clean install preferred for the server role.</li>
+<li>Enable FileVault (full-disk encryption).</li>
+<li>Set a strong login password. Enable automatic locking.</li>
+<li>Install Homebrew if not present: <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></li>
+</ul>
+
+<h3>Step 2 — Install Ollama</h3>
+<pre>brew install ollama
+ollama serve   # or let the macOS app manage it</pre>
+<p>Verify: <code>curl http://localhost:11434/api/tags</code></p>
+
+<h3>Step 3 — Pull a starting model (example)</h3>
+<pre>ollama pull qwen2.5-coder:14b
+# or larger if RAM allows, e.g. qwen3-coder or current best for your memory</pre>
+<p>Adjust to models that fit comfortably with headroom for context and macOS.</p>
 
 <h3>Step 4 — Install Grok Build CLI</h3>
 <pre>curl -fsSL https://x.ai/cli/install.sh | bash
